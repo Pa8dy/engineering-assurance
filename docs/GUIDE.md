@@ -61,7 +61,7 @@ Engineering Assurance runs without any of these, but it is designed around them 
 | Spec Kit | [github/spec-kit](https://github.com/github/spec-kit) | CLI that adds commands to each project |
 | Superpowers | [obra/superpowers](https://github.com/obra/superpowers) | Claude Code plugin |
 | Ponytail | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | Claude Code plugin |
-| Implicit State Check Code Review | [Pa8dy/implicit-state-check-code-review](https://github.com/Pa8dy/implicit-state-check-code-review) | Skill file |
+| Implicit State Check Code Review | [Pa8dy/implicit-state-check-code-review](https://github.com/Pa8dy/implicit-state-check-code-review) | Skill |
 | OWASP Security | [agamm/claude-code-owasp](https://github.com/agamm/claude-code-owasp) | Claude Code plugin or skill folder |
 
 ## Install the companion skills
@@ -112,25 +112,19 @@ Start a new session afterwards. Ponytail switches itself on in its default mode,
 
 ### 4. Implicit State Check Code Review
 
-This one is a single skill file. Save it as `SKILL.md` in its own folder under your skills directory.
-
 macOS or Linux:
 
 ```bash
-mkdir -p ~/.claude/skills/implicit-state-check-code-review
-curl -fsSL https://raw.githubusercontent.com/Pa8dy/implicit-state-check-code-review/main/skill.md \
-  -o ~/.claude/skills/implicit-state-check-code-review/SKILL.md
+git clone https://github.com/Pa8dy/implicit-state-check-code-review.git ~/.claude/skills/implicit-state-check-code-review
 ```
 
 Windows (PowerShell):
 
 ```powershell
-$dir = "$env:USERPROFILE\.claude\skills\implicit-state-check-code-review"
-New-Item -ItemType Directory -Force $dir | Out-Null
-Invoke-WebRequest https://raw.githubusercontent.com/Pa8dy/implicit-state-check-code-review/main/skill.md -OutFile "$dir\SKILL.md"
+git clone https://github.com/Pa8dy/implicit-state-check-code-review.git "$env:USERPROFILE\.claude\skills\implicit-state-check-code-review"
 ```
 
-On its own, this skill runs a full architecture review and refactor. Engineering Assurance only borrows its principles (explicit state transitions, single sources of truth, clear validation boundaries). It won't run the full refactoring workflow unless you ask for it.
+On its own, this skill runs a full architecture review and refactor, so Claude never starts it automatically. Engineering Assurance only borrows its principles (explicit state transitions, single sources of truth, clear validation boundaries). It won't run the full refactoring workflow unless you ask for it.
 
 ### 5. OWASP Security
 

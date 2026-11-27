@@ -17,7 +17,7 @@ You need [Claude Code](https://docs.claude.com/en/docs/claude-code/overview) and
 | [Spec Kit](https://github.com/github/spec-kit) | Requirements, acceptance criteria, plans | `uv tool install specify-cli --from git+https://github.com/github/spec-kit.git`, then `specify init . --integration claude` in each project |
 | [Superpowers](https://github.com/obra/superpowers) | Implementation, TDD, orchestration | `/plugin install superpowers@claude-plugins-official` |
 | [Ponytail](https://github.com/DietrichGebert/ponytail) | Simplicity, anti-over-engineering | `/plugin marketplace add DietrichGebert/ponytail`, then `/plugin install ponytail@ponytail` |
-| [Implicit State Check Code Review](https://github.com/Pa8dy/implicit-state-check-code-review) | Explicit state, predictable flows | Save `skill.md` as `~/.claude/skills/implicit-state-check-code-review/SKILL.md` ([steps](docs/GUIDE.md#4-implicit-state-check-code-review)) |
+| [Implicit State Check Code Review](https://github.com/Pa8dy/implicit-state-check-code-review) | Explicit state, predictable flows | `git clone https://github.com/Pa8dy/implicit-state-check-code-review.git ~/.claude/skills/implicit-state-check-code-review` |
 | [OWASP Security](https://github.com/agamm/claude-code-owasp) | Secure by design, ASVS reference | `/plugin marketplace add agamm/claude-code-owasp`, then `/plugin install owasp-security@agamm` |
 
 All five are optional. If any are missing, Engineering Assurance reports it and falls back on its own built-in principles. It never installs anything for you.
